@@ -64,67 +64,41 @@ body {
   font-weight: 700;
   font-size: 9px;
 }
-.intro {
+.brand-mark {
+  min-height: 154px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 65px 0 54px;
+  justify-content: center;
+  gap: 12px;
+  color: #302f37;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -1.2px;
+}
+.brand-mark-icon {
+  display: grid;
+  grid-template-columns: repeat(2, 10px);
+  grid-template-rows: repeat(2, 10px);
+  gap: 3px;
+  padding: 8px;
+  background: #dd775d;
+  border-radius: 10px;
+  transform: rotate(-7deg);
+}
+.brand-mark-icon span {
+  display: block;
+  background: #fff8f2;
+  border-radius: 3px;
+}
+.brand-mark-icon span:last-child {
+  grid-column: 1 / span 2;
+  width: 16px;
 }
 .overline {
   font-size: 9px;
   letter-spacing: 1.8px;
   color: #c27a61;
   font-weight: 700;
-}
-.intro h1 {
-  font:
-    600 clamp(38px, 5.2vw, 61px)/1.06 "Playfair Display",
-    serif;
-  letter-spacing: -1.5px;
-  margin: 18px 0 12px;
-}
-.intro h1 em {
-  font-weight: 500;
-  color: #d37960;
-}
-.intro p {
-  font-size: 12px;
-  color: #96939a;
-}
-.intro-art {
-  width: 200px;
-  height: 165px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  color: #d17a5d;
-}
-.intro-art > span {
-  font-size: 70px;
-  z-index: 1;
-}
-.intro-art small {
-  position: absolute;
-  right: 0;
-  bottom: 7px;
-  font: italic 12px "Playfair Display";
-  color: #8c8786;
-  line-height: 1.3;
-}
-.orbit {
-  position: absolute;
-  border: 1px solid #e5d6c7;
-  border-radius: 50%;
-  transform: rotate(-23deg);
-}
-.orbit-one {
-  width: 170px;
-  height: 92px;
-}
-.orbit-two {
-  width: 130px;
-  height: 147px;
-  transform: rotate(31deg);
 }
 .list-toolbar {
   display: flex;
@@ -149,6 +123,35 @@ body {
   font-size: 10px;
   color: #9c999e;
   margin: 6px 0 0;
+}
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.view-switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid #ebe9e3;
+  border-radius: 8px;
+  background: #fff;
+}
+.view-switch button {
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #8f8a8e;
+  padding: 7px 9px;
+  font: 10px "DM Sans", sans-serif;
+  cursor: pointer;
+}
+.view-switch button span {
+  margin-right: 4px;
+}
+.view-switch button.active {
+  background: #f7eee9;
+  color: #bd654e;
+  font-weight: 700;
 }
 .primary-button {
   border: 0;
@@ -192,6 +195,34 @@ body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 13px;
+}
+.contact-grid.list-view {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.list-view .contact-card {
+  min-height: 0;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: 42px minmax(130px, 1fr) minmax(120px, 0.8fr) minmax(180px, 1.5fr);
+  align-items: center;
+  column-gap: 14px;
+}
+.list-view .contact-avatar {
+  grid-row: 1 / span 2;
+}
+.list-view .contact-card h3 {
+  margin: 0;
+}
+.list-view .company {
+  margin: 0;
+}
+.list-view .contact-details {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+}
+.list-view .card-menu {
+  opacity: 1;
 }
 .contact-card {
   position: relative;
@@ -386,26 +417,52 @@ body {
   .contact-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .intro {
-    padding: 45px 0;
+  .list-view .contact-card {
+    grid-template-columns: 42px minmax(0, 1fr) minmax(0, 1.2fr);
   }
-  .intro-art {
-    transform: scale(0.8);
-    margin-right: -20px;
+  .list-view .contact-details {
+    grid-column: 3;
+  }
+  .brand-mark {
+    min-height: 128px;
   }
 }
 @media (max-width: 520px) {
   .page {
     padding: 0 16px;
   }
-  .intro-art {
-    display: none;
-  }
-  .intro {
-    padding: 40px 0;
+  .brand-mark {
+    min-height: 112px;
   }
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+  .list-toolbar {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .toolbar-actions {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 7px;
+  }
+  .toolbar-actions .primary-button {
+    white-space: nowrap;
+  }
+  .list-view .contact-card {
+    grid-template-columns: 42px minmax(0, 1fr);
+    row-gap: 5px;
+  }
+  .list-view .contact-avatar {
+    grid-row: 1 / span 3;
+  }
+  .list-view .contact-card h3,
+  .list-view .company,
+  .list-view .contact-details {
+    grid-column: 2;
+  }
+  .list-view .contact-details {
+    grid-row: auto;
   }
   .contact-card {
     min-height: 160px;

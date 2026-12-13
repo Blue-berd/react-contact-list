@@ -7,6 +7,7 @@ const blank = { name: "", email: "", phone: "", company: "" };
 function ContactApp() {
   const [contacts, setContacts] = useState([]);
   const [query, setQuery] = useState("");
+  const [view, setView] = useState("grid");
   const [modal, setModal] = useState(null);
   const [form, setForm] = useState(blank);
   const [busy, setBusy] = useState(true);
@@ -129,27 +130,14 @@ function ContactApp() {
           </span>
         </div>
       </header>
-      <section className="intro">
-        <div>
-          <div className="overline">YOUR PERSONAL ADDRESS BOOK</div>
-          <h1>
-            Good people,
-            <br />
-            <em>all in one place.</em>
-          </h1>
-          <p>A little home for the people who make life better.</p>
-        </div>
-        <div className="intro-art">
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <span>✳</span>
-          <small>
-            stay
-            <br />
-            connected
-          </small>
-        </div>
-      </section>
+      <div className="brand-mark" aria-hidden="true">
+        <span className="brand-mark-icon">
+          <span />
+          <span />
+          <span />
+        </span>
+        <span>people</span>
+      </div>
       <section className="list-toolbar">
         <div>
           <h2>
@@ -157,9 +145,29 @@ function ContactApp() {
           </h2>
           <p>Keep your favorite people close.</p>
         </div>
-        <button className="primary-button" onClick={openCreate}>
-          ＋ <span>Add contact</span>
-        </button>
+        <div className="toolbar-actions">
+          <div className="view-switch" role="group" aria-label="Contact display">
+            <button
+              type="button"
+              className={view === "grid" ? "active" : ""}
+              aria-pressed={view === "grid"}
+              onClick={() => setView("grid")}
+            >
+              <span aria-hidden="true">▦</span> Grid
+            </button>
+            <button
+              type="button"
+              className={view === "list" ? "active" : ""}
+              aria-pressed={view === "list"}
+              onClick={() => setView("list")}
+            >
+              <span aria-hidden="true">☷</span> List
+            </button>
+          </div>
+          <button className="primary-button" onClick={openCreate}>
+            ＋ <span>Add contact</span>
+          </button>
+        </div>
       </section>
       <label className="search">
         <span>⌕</span>
@@ -172,7 +180,7 @@ function ContactApp() {
       {busy ? (
         <div className="loading">Gathering your people…</div>
       ) : (
-        <section className="contact-grid">
+        <section className={`contact-grid ${view === "list" ? "list-view" : ""}`}>
           {visible.map((person, index) => (
             <article className="contact-card" key={person.id}>
               <div className={`contact-avatar color-${index % 6}`}>
