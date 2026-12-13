@@ -1,7 +1,11 @@
 const API_URL = 'https://jsonplaceholder.typicode.com/users';
 async function request(url, options) {
   const response = await fetch(url, options);
-  if (!response.ok) throw new Error(`Request failed (${response.status})`);
+  if (!response.ok) {
+    const error = new Error(`Request failed (${response.status})`);
+    error.status = response.status;
+    throw error;
+  }
   return response.status === 204 ? null : response.json();
 }
 export const contactsApi = {
